@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AURORA PRO — Ferramenta de Autopercepção e Raio-X Emocional">
+<title>AURORA PRO | Raio-X Emocional</title>
+<style>
+:root{
+  --offwhite:#F8F2EB;--beige:#EFE4D8;--cream:#F6EEE5;--champagne:#E7D7C4;
+  --gold:#CFAE6A;--gold2:#B9924A;--coffee:#5E4736;--taupe:#7A6554;
+  --lavender:#A88AA8;--lilac:#B9A6C8;--sage:#B8BEA8;--white:#FFFDF9;
+  --shadow:0 18px 50px rgba(94,71,54,.12);--radius:22px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,var(--offwhite),var(--cream) 55%,var(--champagne));color:var(--coffee);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+button,input,textarea{font:inherit}
+.app{max-width:980px;margin:auto;padding:28px 18px 60px}
+.header{text-align:center;padding:18px 10px 28px}
+.brand{letter-spacing:4px;font-size:13px;color:var(--gold2);font-weight:bold}
+h1{font-size:clamp(28px,5vw,48px);font-weight:normal;margin:12px 0 8px}
+.subtitle{font-family:Arial,sans-serif;color:var(--taupe);max-width:650px;margin:auto;line-height:1.6}
+.card{background:rgba(255,253,249,.9);border:1px solid rgba(207,174,106,.35);box-shadow:var(--shadow);border-radius:var(--radius);padding:clamp(22px,5vw,42px);margin-bottom:22px}
+.hidden{display:none!important}
+.progress-wrap{margin:0 auto 25px;max-width:760px}
+.progress-top{display:flex;justify-content:space-between;font:13px Arial,sans-serif;color:var(--taupe);margin-bottom:8px}
+.progress{height:8px;background:var(--beige);border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--lavender),var(--gold));transition:.35s}
+.step-title{text-align:center;font-size:27px;margin:0 0 10px}
+.step-desc{text-align:center;font-family:Arial,sans-serif;line-height:1.6;color:var(--taupe);margin-bottom:28px}
+label{display:block;font-weight:bold;margin:18px 0 8px}
+textarea,input[type=text]{width:100%;border:1px solid var(--champagne);background:#fffdfa;border-radius:14px;padding:14px;color:var(--coffee);outline:none}
+textarea:focus,input[type=text]:focus{border-color:var(--gold)}
+textarea{min-height:105px;resize:vertical}
+.option-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.option{position:relative}
+.option input{position:absolute;opacity:0}
+.option span{display:block;padding:13px 14px;border:1px solid var(--champagne);border-radius:13px;background:#fffdfa;cursor:pointer;transition:.2s;font-family:Arial,sans-serif;font-size:14px}
+.option input:checked+span{border-color:var(--gold2);background:var(--cream);box-shadow:0 0 0 2px rgba(207,174,106,.18)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 28px}
+.scale label{margin:0;text-align:center}
+.scale input{position:absolute;opacity:0}
+.scale span{display:flex;align-items:center;justify-content:center;min-height:55px;border:1px solid var(--champagne);border-radius:13px;cursor:pointer;background:#fffdfa;font-family:Arial,sans-serif}
+.scale input:checked+span{background:var(--coffee);color:white;border-color:var(--coffee)}
+.question{padding:18px 0;border-bottom:1px solid rgba(122,101,84,.14)}
+.question:last-child{border-bottom:0}
+.question-text{font-size:18px;line-height:1.5;margin:0 0 12px}
+.scale-note{text-align:center;font:12px Arial,sans-serif;color:var(--taupe);margin-top:-18px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.btn{border:0;border-radius:30px;padding:14px 25px;cursor:pointer;font-family:Arial,sans-serif;font-weight:bold;transition:.2s}
+.btn-primary{background:var(--coffee);color:white}
+.btn-primary:hover{transform:translateY(-1px);background:#49372b}
+.btn-secondary{background:transparent;border:1px solid var(--gold2);color:var(--coffee)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.alert{background:#fff4e8;border-left:4px solid var(--gold2);padding:14px;border-radius:10px;font:14px Arial,sans-serif;line-height:1.5;margin:15px 0}
+.result-score{text-align:center;padding:25px;background:var(--cream);border-radius:20px}
+.score-number{font-size:54px;color:var(--gold2);font-weight:bold}
+.result-level{font-size:25px;margin:5px 0 10px}
+.result-text{font-family:Arial,sans-serif;line-height:1.65;color:var(--taupe)}
+.bars{margin-top:25px}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;font:14px Arial,sans-serif;margin-bottom:6px}
+.bar-bg{height:10px;background:var(--beige);border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--lavender),var(--gold));border-radius:20px}
+.reflection{background:linear-gradient(135deg,rgba(168,138,168,.12),rgba(207,174,106,.12));padding:22px;border-radius:18px;margin-top:25px}
+.footer{text-align:center;font:12px Arial,sans-serif;color:var(--taupe);margin-top:28px}
+@media(max-width:600px){.app{padding:15px 12px 40px}.card{padding:20px 16px}.nav{flex-direction:column-reverse}.btn{width:100%}.scale span{min-height:48px}.question-text{font-size:16px}}
+@media print{body{background:white}.header,.progress-wrap,.nav,.footer{display:none!important}.card{box-shadow:none;border:0}.hidden{display:block!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+<div class="brand">AURORA PRO</div>
+<h1>Raio-X Emocional</h1>
+<p class="subtitle">Uma ferramenta de autopercepção para olhar com mais clareza para o seu estado emocional atual.</p>
+</header>
+
+<div class="progress-wrap">
+<div class="progress-top"><span id="stepLabel">Etapa 1 de 3</span><span id="progressText">0%</span></div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+</div>
+
+<main>
+<section class="card step" id="step1">
+<h2 class="step-title">Meu Raio-X Emocional</h2>
+<p class="step-desc">Responda com sinceridade. Não existe resposta certa ou errada. O objetivo é perceber como você está hoje.</p>
+
+<label>1. Três emoções que sinto com frequência:</label>
+<textarea id="emocoes" placeholder="Escreva aqui..."></textarea>
+
+<label>2. Sinto essas emoções mais em quais momentos do dia ou da semana?</label>
+<textarea id="momentos" placeholder="Escreva aqui..."></textarea>
+
+<label>3. Como meu corpo reage quando estou emocionalmente sobrecarregada?</label>
+<div class="option-grid">
+<label class="option"><input type="checkbox" name="corpo" value="Cansaço excessivo"><span>Cansaço excessivo</span></label>
+<label class="option"><input type="checkbox" name="corpo" value="Dor no peito ou na cabeça"><span>Dor no peito ou na cabeça</span></label>
+<label class="option"><input type="checkbox" name="corpo" value="Insônia"><span>Insônia</span></label>
+<label class="option"><input type="checkbox" name="corpo" value="Tensão muscular"><span>Tensão muscular</span></label>
+</div>
+<input type="text" id="corpoOutro" placeholder="Outro: escreva aqui..." style="margin-top:10px">
+
+<label>4. Hoje, de 0 a 10, como está meu nível de paz interior?</label>
+<div class="scale" id="peaceScale"></div>
+<div class="scale-note">0 = nada de paz &nbsp; • &nbsp; 10 = completa paz</div>
+
+<label>5. Quais áreas da minha vida estão me causando mais peso emocional?</label>
+<div class="option-grid">
+<label class="option"><input type="checkbox" name="peso" value="Relacionamentos"><span>Relacionamentos</span></label>
+<label class="option"><input type="checkbox" name="peso" value="Trabalho"><span>Trabalho</span></label>
+<label class="option"><input type="checkbox" name="peso" value="Autoestima"><span>Autoestima</span></label>
+<label class="option"><input type="checkbox" name="peso" value="Luto ou perdas"><span>Luto ou perdas</span></label>
+</div>
+<input type="text" id="pesoOutro" placeholder="Outro: escreva aqui..." style="margin-top:10px">
+
+<div class="nav"><span></span><button class="btn btn-primary" onclick="goTo(2)">Continuar</button></div>
+</section>
+
+<section class="card step hidden" id="step2">
+<h2 class="step-title">Identificando a Autopercepção</h2>
+<p class="step-desc">Marque de 1 a 5 cada frase abaixo, considerando como você se percebe atualmente.</p>
+<div class="alert"><strong>Escala de respostas:</strong><br>1 = Nunca &nbsp; 2 = Raramente &nbsp; 3 = Às vezes &nbsp; 4 = Frequentemente &nbsp; 5 = Sempre</div>
+<div id="questions"></div>
+<div class="nav"><button class="btn btn-secondary" onclick="goTo(1)">Voltar</button><button class="btn btn-primary" onclick="finish()">Ver meu resultado</button></div>
+</section>
+
+<section class="card step hidden" id="step3">
+<h2 class="step-title">Seu Raio-X Emocional</h2>
+<p class="step-desc">Este resultado é um retrato do seu momento atual e pode servir como ponto de partida para um olhar mais cuidadoso sobre você.</p>
+<div id="result"></div>
+<div class="reflection">
+<h3>Meu ponto de partida</h3>
+<p>Depois de preencher, observe: <strong>o que precisa ser cuidado com mais carinho?</strong></p>
+<textarea id="reflexao" placeholder="Escreva sua reflexão aqui..."></textarea>
+</div>
+<div class="nav">
+<button class="btn btn-secondary" onclick="goTo(2)">Revisar respostas</button>
+<button class="btn btn-primary" onclick="window.print()">Salvar / Imprimir resultado</button>
+</div>
+</section>
+</main>
+<div class="footer">AURORA PRO • Ferramenta de autopercepção e reflexão emocional</div>
+</div>
+
+<script>
+const sections=[
+{title:"Minhas emoções",items:[
+"Eu percebo o que estou sentindo no momento.",
+"Consigo notar sinais no meu corpo (como aperto no peito) quando sinto algo forte.",
+"Consigo diferenciar tristeza, raiva, medo e frustração.",
+"Sei o que causou minha emoção."
+]},
+{title:"Meu diálogo interno (conversa comigo mesma)",items:[
+"Percebo quando me critico ou me chamo de “incapaz”.",
+"Consigo trocar esses pensamentos por algo mais verdadeiro e gentil.",
+"Costumo ser compreensiva comigo.",
+"Percebo quando minha mente cria “histórias” que me fazem mal."
+]},
+{title:"Como me trato",items:[
+"Trato a mim como trataria uma amiga querida.",
+"Aceito meus defeitos sem me sentir um fracasso.",
+"Reconheço minhas qualidades e conquistas.",
+"Quando erro, aprendo sem me punir demais."
+]},
+{title:"Como vejo a realidade",items:[
+"Percebo pensamentos como “eu nunca acerto” ou “eu sempre erro”.",
+"Sei quando estou me comparando de forma injusta com outras pessoas.",
+"Questiono pensamentos negativos exagerados.",
+"Consigo ver que nem tudo é “tudo ou nada”."
+]},
+{title:"Como me acalmo",items:[
+"Uso respiração ou outras técnicas para me acalmar.",
+"Consigo observar meus pensamentos sem brigar com eles.",
+"Volto para o presente quando estou presa ao passado ou preocupada demais com o futuro.",
+"Penso antes de reagir por impulso."
+]},
+{title:"Como tomo decisões",items:[
+"Penso no que realmente preciso antes de decidir.",
+"Tento agir de acordo com meus valores e fé.",
+"Analiso fatos e sentimentos antes de tomar decisões.",
+"Assumo minhas escolhas sem me culpar demais quando algo não dá certo."
+]},
+{title:"Minhas relações com os outros",items:[
+"Consigo dizer o que quero e o que não aceito sem medo.",
+"Percebo como me sinto com as pessoas (se tento agradar demais, por exemplo).",
+"Reconheço quando coloco culpa no outro por algo que é meu.",
+"Peço ajuda sem me sentir inferior."
+]},
+{title:"Minha fé e propósito",items:[
+"Sinto que sou amada por Deus.",
+"Quando me sinto mal, lembro de palavras que me fortalecem.",
+"Consigo aprender algo nos momentos difíceis.",
+"Tento unir minha fé, emoções e escolhas no dia a dia."
+]}
+];
+
+const allQuestions=[];
+sections.forEach((s,si)=>s.items.forEach((q,qi)=>allQuestions.push({text:q,section:si,index:qi})));
+
+function buildQuestions(){
+ const container=document.getElementById("questions");
+ let n=0;
+ sections.forEach((s,si)=>{
+   const title=document.createElement("h3");
+   title.textContent=(si+1)+". "+s.title;
+   title.style.marginTop="30px";
+   container.appendChild(title);
+   s.items.forEach((q,qi)=>{
+     n++;
+     const div=document.createElement("div");
+     div.className="question";
+     div.innerHTML=`<p class="question-text">${n}. ${q}</p>
+       <div class="scale">
+       ${[1,2,3,4,5].map(v=>`<label><input type="radio" name="q${n}" value="${v}"><span>${v}</span></label>`).join("")}
+       </div>`;
+     container.appendChild(div);
+   });
+ });
+}
+function buildPeace(){
+ const el=document.getElementById("peaceScale");
+ for(let i=0;i<=10;i++){
+   el.innerHTML+=`<label><input type="radio" name="peace" value="${i}"><span>${i}</span></label>`;
+ }
+}
+function goTo(step){
+ document.querySelectorAll(".step").forEach(x=>x.classList.add("hidden"));
+ document.getElementById("step"+step).classList.remove("hidden");
+ const pct=step===1?0:step===2?50:100;
+ document.getElementById("progressBar").style.width=pct+"%";
+ document.getElementById("progressText").textContent=pct+"%";
+ document.getElementById("stepLabel").textContent="Etapa "+step+" de 3";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function getRadio(name){
+ const el=document.querySelector(`input[name="${name}"]:checked`);
+ return el?Number(el.value):null;
+}
+function getChecks(name){
+ return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
+}
+function finish(){
+ const answers=allQuestions.map((_,i)=>getRadio("q"+(i+1)));
+ if(answers.some(x=>x===null)){
+   alert("Por favor, responda todas as 32 afirmações antes de ver seu resultado.");
+   const first=answers.findIndex(x=>x===null)+1;
+   document.querySelector(`input[name="q${first}"]`)?.scrollIntoView({behavior:"smooth",block:"center"});
+   return;
+ }
+ const total=answers.reduce((a,b)=>a+b,0);
+ const avg=total/32;
+ let level,text;
+ if(avg<2){
+   level="Autopercepção baixa";
+   text="Sua autopercepção está baixa e você precisa se olhar com mais amor e reconhecer a verdade de quem você é.";
+ }else if(avg<3.5){
+   level="Autopercepção intermediária";
+   text="Sua autopercepção está em um nível intermediário. Em alguns momentos você consegue perceber suas emoções, pensamentos e atitudes, mas em outros ainda se perde em autocríticas ou comparações injustas. Esse resultado mostra que você já tem recursos internos, mas ainda precisa de constância para fortalecer sua autoestima e clareza emocional.";
+ }else if(avg<4.5){
+   level="Autopercepção boa";
+   text="Sua autopercepção é boa. Você costuma se observar com consciência, consegue identificar suas emoções e já pratica atitudes saudáveis para lidar com desafios. Ainda pode haver momentos de dúvida ou autocrítica, mas no geral você demonstra maturidade emocional e está no caminho de fortalecer ainda mais sua autoconfiança.";
+ }else{
+   level="Autopercepção elevada";
+   text="Sua autopercepção está em um nível elevado. Você se percebe com clareza, reconhece suas emoções e necessidades, acolhe suas fragilidades e valoriza suas qualidades. Isso traz equilíbrio, bem-estar e segurança para suas escolhas. Continue nutrindo essa relação positiva consigo mesma, pois ela é base para relacionamentos saudáveis e para lidar com qualquer desafio.";
+ }
+ let html=`<div class="result-score">
+ <div class="score-number">${total}<small style="font-size:20px">/160</small></div>
+ <div class="result-level">${level}</div>
+ <div class="result-text">${text}</div>
+ </div><div class="bars"><h3>Seu resultado por área</h3>`;
+ sections.forEach((s,si)=>{
+   const vals=answers.slice(si*4,si*4+4);
+   const sum=vals.reduce((a,b)=>a+b,0), pct=(sum/20)*100;
+   html+=`<div class="bar-row"><div class="bar-label"><span>${s.title}</span><strong>${sum}/20</strong></div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+ });
+ const peace=getRadio("peace");
+ const corpo=getChecks("corpo");
+ const peso=getChecks("peso");
+ const corpoOutro=document.getElementById("corpoOutro").value.trim();
+ const pesoOutro=document.getElementById("pesoOutro").value.trim();
+ html+=`</div><div class="reflection"><h3>Seu Raio-X de hoje</h3>
+ <p><strong>Emoções frequentes:</strong> ${escapeHTML(document.getElementById("emocoes").value)||"Não informado"}</p>
+ <p><strong>Momentos em que aparecem:</strong> ${escapeHTML(document.getElementById("momentos").value)||"Não informado"}</p>
+ <p><strong>Reações do corpo:</strong> ${[...corpo,...(corpoOutro?[corpoOutro]:[])].map(escapeHTML).join(", ")||"Não informado"}</p>
+ <p><strong>Paz interior:</strong> ${peace===null?"Não informado":peace+"/10"}</p>
+ <p><strong>Áreas de maior peso emocional:</strong> ${[...peso,...(pesoOutro?[pesoOutro]:[])].map(escapeHTML).join(", ")||"Não informado"}</p></div>`;
+ document.getElementById("result").innerHTML=html;
+ goTo(3);
+}
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+}
+buildQuestions();buildPeace();goTo(1);
+</script>
+</body>
+</html>
